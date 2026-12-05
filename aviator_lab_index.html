@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
+<title>AVIATOR LAB</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1118;--panel:#121d28;--panel2:#182635;--line:#263746;--text:#eef5f8;--muted:#91a5b4;--green:#35dfa0;--red:#ff7272;--amber:#ffc66d;--blue:#77b9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142638 0,#0b1118 48%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:18px 14px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em}.plane{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#12352d;color:var(--green);font-size:22px}.tag{font-size:11px;color:var(--green);border:1px solid #246b55;border-radius:99px;padding:5px 9px;letter-spacing:.08em}
+h1{font-size:clamp(25px,6vw,34px);line-height:1.08;margin:10px 0 5px}h2{font-size:18px;margin:0 0 12px}p{margin:6px 0;color:var(--muted)}.sub{font-size:13px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0 14px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 5px;border-radius:12px;font-size:12px;font-weight:700}.tab.active{background:#15382f;border-color:#26765b;color:var(--green)}
+.card{background:linear-gradient(150deg,#14212d,#101923);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0002}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field.full{grid-column:1/-1}label{font-size:12px;color:#b6c6d0;font-weight:700}input,textarea,select{width:100%;border:1px solid #304454;background:#0c151e;color:var(--text);border-radius:10px;padding:12px;font:inherit;min-width:0}textarea{min-height:76px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #26765b;border-color:var(--green)}button{cursor:pointer;border:0;border-radius:11px;padding:12px 15px;font:700 14px system-ui}.primary{background:var(--green);color:#062018}.secondary{background:#213344;color:var(--text);border:1px solid #34495a}.danger{background:#3b2026;color:#ffaaaa;border:1px solid #71363f}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}.stat b{display:block;font-size:21px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}.notice{padding:11px 12px;border-radius:11px;background:#182a38;border-left:3px solid var(--blue);font-size:12px;color:#c5d6e1;margin:10px 0}.status{padding:10px 12px;border-radius:10px;font-size:13px;margin-top:10px;white-space:pre-wrap}.ok{background:#123328;color:#8df0c5}.bad{background:#3a2025;color:#ffaaaa}.warn{background:#392f1c;color:#ffdb9b}.muted{color:var(--muted)}.record{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.record:last-child{border:0}.mult{font-size:19px;font-weight:900;color:var(--green)}.small{font-size:11px;color:var(--muted)}.barrow{display:grid;grid-template-columns:70px 1fr 38px;align-items:center;gap:8px;margin:9px 0;font-size:12px}.bar{height:9px;background:#263746;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1e9e70,var(--green));border-radius:99px}.hidden{display:none!important}.footer{text-align:center;font-size:11px;color:#718696;margin-top:20px}.mono{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;overflow-wrap:anywhere;color:#c2d2dc}
+@media(max-width:520px){.wrap{padding:14px 11px 30px}.tabs{gap:5px}.tab{font-size:10px;padding:10px 2px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat b{font-size:18px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="plane">✈</div><div>AVIATOR LAB<div class="small">PROVABLY FAIR • ANALYZER</div></div></div><div class="tag">VERSÃO 1.0</div></header>
+<h1>Painel de análise</h1><p class="sub">Registre rodadas, confira hashes e explore estatísticas — sem promessas de previsão.</p>
+<nav class="tabs">
+<button class="tab active" data-tab="capture">① Captura</button><button class="tab" data-tab="crypto">② Cripto</button><button class="tab" data-tab="stats">③ Dados</button><button class="tab" data-tab="audit">④ Auditoria</button>
+</nav>
+<section id="capture" class="page">
+<div class="card"><h2>Registrar rodada manualmente</h2><p>Preencha os dados exatamente como aparecem no histórico do jogo. Não é necessário fornecer dados de conta.</p>
+<div class="grid">
+<div class="field"><label for="round">ID da rodada</label><input id="round" placeholder="Ex.: 2248168"></div>
+<div class="field"><label for="multiplier">Multiplicador final (x)</label><input id="multiplier" type="number" min="1" step="0.01" placeholder="Ex.: 1.80"></div>
+<div class="field"><label for="time">Horário (opcional)</label><input id="time" type="text" placeholder="Ex.: 18:51:40"></div>
+<div class="field"><label for="server">Semente do servidor revelada (opcional)</label><input id="server" autocomplete="off" placeholder="Cole a server seed"></div>
+<div class="field full"><label for="clients">Sementes/chaves dos clientes (opcional; uma por linha)</label><textarea id="clients" placeholder="Cole uma chave por linha"></textarea></div>
+<div class="field full"><label for="hash">Hash combinado informado (opcional)</label><textarea id="hash" placeholder="Hash completo, se disponível"></textarea></div>
+</div>
+<div class="actions"><button class="primary" id="save">Salvar rodada</button><button class="secondary" id="clearForm">Limpar campos</button></div><div id="captureMsg" aria-live="polite"></div></div>
+<div class="card"><h2>Histórico registrado <span class="small" id="count"></span></h2><div id="records"><p>Nenhuma rodada cadastrada ainda.</p></div><div class="actions"><button class="secondary" id="export">Exportar CSV</button><button class="danger" id="deleteAll">Apagar histórico</button></div></div>
+</section>
+<section id="crypto" class="page hidden">
+<div class="card"><h2>Verificador SHA-256</h2><p>Confere se a semente revelada corresponde ao compromisso SHA-256 publicado antes da rodada.</p>
+<div class="field"><label for="seedToHash">Semente do servidor revelada</label><textarea id="seedToHash" placeholder="Cole a server seed revelada"></textarea></div>
+<div class="field"><label for="expected256">SHA-256 publicado anteriormente</label><textarea id="expected256" placeholder="Cole o hash SHA-256 esperado"></textarea></div>
+<button class="primary" id="check256">Calcular e comparar SHA-256</button><div id="result256" aria-live="polite"></div></div>
+<div class="card"><h2>Verificador SHA-512</h2><p>Calcula SHA-512 do texto que você fornecer. A concatenação abaixo é apenas um teste configurável: use a ordem e os separadores documentados pela plataforma.</p>
+<div class="field"><label for="combinedInput">Texto exato a ser hasheado</label><textarea id="combinedInput" placeholder="Cole aqui a entrada exata, se a plataforma a documentar"></textarea></div>
+<button class="primary" id="check512">Calcular SHA-512</button><div id="result512" aria-live="polite"></div>
+<div class="field"><label for="expected512">Hash SHA-512 informado (opcional, para comparar)</label><textarea id="expected512" placeholder="Cole o hash que o jogo mostrou"></textarea></div><div id="compare512"></div>
+<div class="notice">Importante: SHA-512 sozinho não revela o multiplicador. Sem conhecer a fórmula exata de concatenação e conversão usada pelo provedor, um hash calculado corretamente não comprova que reproduz o resultado do Aviator.</div></div>
+</section>
+<section id="stats" class="page hidden">
+<div class="card"><h2>Resumo estatístico</h2><p>Estatísticas descritivas somente das rodadas que você cadastrou.</p><div class="stats"><div class="stat"><b id="total">0</b><span>Rodadas</span></div><div class="stat"><b id="average">—</b><span>Média</span></div><div class="stat"><b id="maximum">—</b><span>Maior resultado</span></div></div><div style="margin-top:18px"><h2>Faixas de multiplicador</h2><div id="distribution"><p>Cadastre rodadas para ver a distribuição.</p></div></div></div>
+<div class="card"><h2>Leitura responsável</h2><p>Frequências passadas descrevem apenas a amostra cadastrada. Não indicam quando uma rodada futura vai parar nem criam vantagem garantida.</p></div>
+</section>
+<section id="audit" class="page hidden">
+<div class="card"><h2>Auditoria de consistência</h2><p>Verificações locais simples para encontrar dados incompletos ou malformados.</p><div class="actions"><button class="primary" id="runAudit">Executar auditoria do histórico</button></div><div id="auditResult"></div></div>
+<div class="card"><h2>Checklist por rodada</h2><ul class="sub"><li>O ID e o multiplicador foram copiados da mesma rodada?</li><li>O hash SHA-512 tem 128 caracteres hexadecimais?</li><li>O SHA-256 publicado foi guardado antes da revelação da semente?</li><li>A semente revelada pertence à mesma rodada?</li><li>A regra de concatenação e a fórmula do multiplicador são oficiais e documentadas?</li></ul><div class="notice">O painel não acessa os servidores do jogo, não lê partidas em tempo real e não faz apostas. Ele trabalha apenas com dados inseridos por você.</div></div>
+</section>
+<div class="footer">AVIATOR LAB • Dados ficam salvos neste navegador neste aparelho. Exporte um CSV para manter uma cópia.</div>
+</div>
+<script>
+const KEY='aviator_lab_rounds_v1';
+let rounds=[];
+try{rounds=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(rounds))rounds=[]}catch(e){rounds=[]}
+const $=id=>document.getElementById(id);
+const cleanHex=s=>(s||'').trim().replace(/\s+/g,'').toLowerCase();
+function show(el,msg,kind='warn'){el.innerHTML='';const d=document.createElement('div');d.className='status '+kind;d.textContent=msg;el.appendChild(d)}
+function save(){localStorage.setItem(KEY,JSON.stringify(rounds))}
+function render(){
+ $('count').textContent='('+rounds.length+')';
+ const box=$('records');box.innerHTML='';
+ if(!rounds.length){box.innerHTML='<p>Nenhuma rodada cadastrada ainda.</p>'}
+ [...rounds].reverse().forEach((r,rev)=>{const idx=rounds.length-1-rev;const d=document.createElement('div');d.className='record';const left=document.createElement('div');left.innerHTML='<strong></strong><div class="small"></div>';left.children[0].textContent='Rodada '+(r.id||'sem ID');left.children[1].textContent=(r.time||'Horário não informado')+' • '+(r.server?'semente salva':'sem semente');const right=document.createElement('div');right.style.textAlign='right';const m=document.createElement('div');m.className='mult';m.textContent=Number(r.mult).toFixed(2)+'x';const del=document.createElement('button');del.className='danger';del.style.padding='6px 9px';del.style.marginTop='5px';del.textContent='Excluir';del.onclick=()=>{rounds.splice(idx,1);save();render()};right.append(m,del);d.append(left,right);box.appendChild(d)});
+ renderStats();
+}
+function renderStats(){
+ const vals=rounds.map(r=>Number(r.mult)).filter(n=>Number.isFinite(n)&&n>=1);
+ $('total').textContent=vals.length;
+ $('average').textContent=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2)+'x':'—';
+ $('maximum').textContent=vals.length?Math.max(...vals).toFixed(2)+'x':'—';
+ const bins=[['1.00–1.49',1,1.5],['1.50–1.99',1.5,2],['2.00–2.99',2,3],['3.00–4.99',3,5],['5.00–9.99',5,10],['10.00+',10,Infinity]];
+ const out=$('distribution');out.innerHTML='';
+ if(!vals.length){out.innerHTML='<p>Cadastre rodadas para ver a distribuição.</p>';return}
+ bins.forEach(([name,a,b])=>{const n=vals.filter(v=>v>=a&&v<b).length;const row=document.createElement('div');row.className='barrow';const lab=document.createElement('span');lab.textContent=name;const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=(100*n/vals.length)+'%';bar.append(fill);const count=document.createElement('b');count.textContent=n;row.append(lab,bar,count);out.append(row)});
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab))}));
+$('save').onclick=()=>{const id=$('round').value.trim(),mult=Number($('multiplier').value);if(!id||!$('multiplier').value||!Number.isFinite(mult)||mult<1){show($('captureMsg'),'Informe um ID e um multiplicador válido (maior ou igual a 1.00x).','bad');return}rounds.push({id,mult,time:$('time').value.trim(),server:$('server').value.trim(),clients:$('clients').value.trim(),hash:$('hash').value.trim(),savedAt:new Date().toISOString()});save();render();show($('captureMsg'),'Rodada salva neste aparelho.','ok');};
+$('clearForm').onclick=()=>['round','multiplier','time','server','clients','hash'].forEach(id=>$(id).value='');
+$('deleteAll').onclick=()=>{if(confirm('Apagar todas as rodadas salvas neste aparelho?')){rounds=[];save();render()}};
+$('export').onclick=()=>{if(!rounds.length){alert('Não há rodadas para exportar.');return}const cols=['id','mult','time','server','clients','hash','savedAt'];const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...rounds.map(r=>cols.map(c=>esc(r[c])).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='aviator-lab-rodadas.csv';a.click();URL.revokeObjectURL(a.href)};
+async function digest(alg,text){const bytes=new TextEncoder().encode(text);const hash=await crypto.subtle.digest(alg,bytes);return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+$('check256').onclick=async()=>{const seed=$('seedToHash').value,expected=cleanHex($('expected256').value);if(!seed||!expected){show($('result256'),'Preencha a semente revelada e o SHA-256 publicado.','bad');return}try{const got=await digest('SHA-256',seed);const valid=/^[0-9a-f]{64}$/.test(expected);show($('result256'),(valid&&got===expected?'CORRESPONDE: ':'NÃO CORRESPONDE: ')+'SHA-256 calculado: '+got,valid&&got===expected?'ok':'bad')}catch(e){show($('result256'),'Não foi possível calcular. Abra o arquivo em um navegador moderno com suporte a Web Crypto.','bad')}};
+let last512='';
+$('check512').onclick=async()=>{const input=$('combinedInput').value;if(!input){show($('result512'),'Cole o texto exato que deseja hashear.','bad');return}try{last512=await digest('SHA-512',input);show($('result512'),'SHA-512 calculado ('+last512.length+' caracteres): '+last512,'ok');compare()}catch(e){show($('result512'),'Não foi possível calcular SHA-512 neste navegador.','bad')}};
+function compare(){const expected=cleanHex($('expected512').value);if(!expected)return;const valid=/^[0-9a-f]{128}$/.test(expected);show($('compare512'),valid?(last512&&last512===expected?'O hash calculado corresponde.':'O hash não corresponde (ou ainda não foi calculado).'):'O valor informado não tem formato SHA-512 hexadecimal válido.',valid&&last512===expected?'ok':'bad')}
+$('expected512').addEventListener('input',compare);
+$('runAudit').onclick=()=>{let issues=[],hashOK=0,seedMissing=0;rounds.forEach((r,i)=>{if(!r.id)issues.push('Registro '+(i+1)+': sem ID.');if(!Number.isFinite(Number(r.mult))||Number(r.mult)<1)issues.push('Rodada '+r.id+': multiplicador inválido.');if(!r.server)seedMissing++;if(r.hash){const h=cleanHex(r.hash);if(/^[0-9a-f]{128}$/.test(h))hashOK++;else issues.push('Rodada '+r.id+': hash salvo não tem 128 caracteres hexadecimais.')}});let msg='Rodadas examinadas: '+rounds.length+'.\nHashes com formato SHA-512 válido: '+hashOK+'.\nRodadas sem semente de servidor: '+seedMissing+'.\n';msg+=issues.length?'Possíveis problemas:\n• '+issues.join('\n• '):'Nenhum problema básico de formato encontrado.';msg+='\n\nEsta auditoria verifica formato e completude, não certifica a justiça do jogo.';show($('auditResult'),msg,issues.length?'warn':'ok')};
+render();
+</script>
+</body>
+</html>
